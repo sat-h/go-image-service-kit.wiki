@@ -1,4 +1,4 @@
-# 🛠️ Development Plan for Go Image Service Kit
+# 🛠️ Development Plan for Go Image Service Kit (ECS + Fargate Edition)
 
 ## 📦 Phase 1: Project & Infra Setup
 
@@ -10,8 +10,13 @@
   - [ ] Define S3 bucket
   - [ ] Define DynamoDB table
   - [ ] Define IAM roles and policies
+  - [ ] Define ECS Cluster, Task Definition, and Fargate Service
+  - [ ] Define Application Load Balancer (ALB)
+  - [ ] Create Amazon ECR repository
 - [ ] Create `Taskfile.yml` with:
   - [ ] `build`, `run`, `test`, `fmt`, and `terraform:init|plan|apply` tasks
+  - [ ] Docker build and push to ECR
+  - [ ] ECS deployment (update task definition)
 - [ ] Set up `.env` file and use `os.Getenv` to load config
 - [ ] Set up `Zap` logger with environment-based config
 - [ ] Create a simple health check endpoint (`GET /health`)
@@ -59,16 +64,18 @@
 
 ## 🔁 Phase 5: CI/CD and Documentation
 
-> _Goal: Automate builds/tests and document project for collaboration_
+> _Goal: Automate builds/tests, containerize app, and document project_
 
 ### ✅ Tasks
 - [ ] Add GitHub Actions workflow:
   - [ ] Go build, test, lint
+  - [ ] Build Docker image and push to ECR
+  - [ ] Update ECS task definition (deploy latest container)
   - [ ] (Optional) Terraform validate
 - [ ] Finalize and polish `README.md`:
   - [ ] API usage
   - [ ] Env vars
-  - [ ] Setup instructions
+  - [ ] Setup and deployment instructions (via ECS)
 - [ ] Update `Taskfile.yml` with all automation steps
 
 ---
@@ -82,16 +89,17 @@
 - [ ] Integrate Prometheus for monitoring request/processing metrics
 - [ ] Refactor for horizontal scaling (e.g., use SQS for async processing)
 - [ ] Add rate limiting and retries
+- [ ] Implement ECS Auto Scaling policies for Fargate tasks
 
 ---
 
 # 🧱 Project Structure
-- /cmd/server → main app entrypoint
-- /internal/handlers → upload, process, health routes
-- /internal/services → s3, dynamodb, image processing
-- /internal/utils → logger, config
-- /infra/terraform → main.tf, variables.tf, outputs.tf
-- /Taskfile.yml → go-task automation
-- /README.md → project docs
 
----
+- /cmd/server → main app entrypoint  
+- /internal/handlers → upload, process, health routes  
+- /internal/services → s3, dynamodb, image processing  
+- /internal/utils → logger, config  
+- /infra/terraform → main.tf, ecs.tf, variables.tf, outputs.tf  
+- /Taskfile.yml → go-task automation  
+- /Dockerfile → build Go service image  
+- /README.md → project docs  
